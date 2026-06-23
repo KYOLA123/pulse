@@ -1,0 +1,78 @@
+/* Glassmorphism Structural Cards Setup */
+.glass-card {
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+    transform: translate(var(--tx, 0px), var(--ty, 0px));
+}
+
+/* Hover Adjustments Accounting for the Global Parallax Shifts */
+.morning-card:hover {
+    transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 16px));
+}
+.achievement-card:hover {
+    transform: translate(var(--tx, 0px), calc(var(--ty, 0px) - 16px));
+}
+.task-card:hover {
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1.02);
+}
+
+/* High Fidelity Organic Grain Overlay */
+.grain-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+}
+
+/* Carousel Mechanics & Edge Gradient Fades */
+.carousel-container {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    scrollbar-width: none;
+}
+.carousel-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Ambient Animation Cycles */
+.pulse-slow {
+    animation: pulse-slow 4s infinite ease-in-out;
+}
+@keyframes pulse-slow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.03); }
+}
+
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+}
+
+/* Three-Dimensional Perspective Configurations */
+.perspective {
+    perspective: 1200px;
+}
+.flip-card-inner {
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+.perspective:hover .flip-card-inner {
+    transform: rotateY(12deg) rotateX(6deg);
+}
+
+/* Milestone Shimmer Sequences */
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+.shimmer-bg {
+    position: relative;
+    overflow: hidden;
+}
+.shimmer-bg::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: shimmer 2s infinite;
+}
